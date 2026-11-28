@@ -575,36 +575,36 @@ body{background:#fff;color:var(--ink)}
 .services-hero-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;width:100%;margin-bottom:32px}
 .services-hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
 .services-hero-bottom{position:absolute;bottom:18px;left:clamp(24px,7vw,110px);right:clamp(24px,7vw,110px);display:flex;justify-content:space-between;color:#637f92;font-size:8.5px;font-weight:800;letter-spacing:.18em;z-index:2;border-top:1px solid rgba(255,255,255,.07);padding-top:14px}
-.services-hero-visual{position:relative;width:100%;display:flex;justify-content:center;align-items:center}
+.services-hero-visual{position:relative;width:100%;display:flex;justify-content:center;align-items:center;overflow:visible}
 
 /* 3D Services Ecosystem Scene */
-.srv-stage{position:relative;width:100%;max-width:480px;height:440px;perspective:1100px;display:grid;place-items:center}
+.srv-stage{position:relative;width:100%;max-width:480px;height:440px;perspective:1100px;display:grid;place-items:center;overflow:visible}
 .srv-floor-grid{position:absolute;width:380px;height:380px;transform:rotateX(65deg);border-radius:50%;background:radial-gradient(circle,rgba(14,165,233,.16) 0%,transparent 68%),linear-gradient(rgba(45,212,191,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(45,212,191,.12) 1px,transparent 1px);background-size:100% 100%,22px 22px,22px 22px;border:1px solid rgba(69,222,214,.2);animation:dcOrbit 35s linear infinite}
 .srv-glow-aura{position:absolute;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(20,184,166,.28) 0%,transparent 70%);filter:blur(40px);pointer-events:none}
 .srv-orbit-ring{position:absolute;border-radius:50%;transform:rotateX(68deg) rotateZ(25deg);pointer-events:none}
 .srv-orbit-ring.ring-outer{width:350px;height:350px;border:1px dashed rgba(83,214,217,.35);animation:dcOrbit 25s linear infinite}
 .srv-orbit-ring.ring-inner{width:260px;height:260px;border:1px solid rgba(61,213,222,.22);animation:dcOrbit 18s linear infinite reverse}
 .srv-isometric-core{position:relative;z-index:3;transform-style:preserve-3d;transform:rotateX(14deg) rotateY(-16deg);animation:rackHover 6s ease-in-out infinite}
-.srv-core-cube{width:190px;padding:20px 18px;border-radius:24px;background:linear-gradient(150deg,#183e5c 0%,#0c2032 100%);border:1px solid rgba(83,214,217,.45);box-shadow:0 28px 65px rgba(4,15,26,.75),inset 0 1px 0 rgba(255,255,255,.2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;position:relative;overflow:hidden}
-.srv-core-cube::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.12) 0%,transparent 60%);pointer-events:none}
-.srv-cube-top{display:flex;align-items:center;gap:6px}
-.srv-top-led{width:6px;height:6px;border-radius:50%;background:#39dfbe;box-shadow:0 0 8px #39dfbe}
-.srv-top-tag{font:800 8px Manrope;letter-spacing:.18em;color:#72a8ba}
-.srv-cube-icon-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0}
-.srv-mini-tile{width:42px;height:42px;border-radius:12px;background:rgba(56,217,212,.12);border:1px solid rgba(56,217,212,.3);display:grid;place-items:center;color:#41deda;box-shadow:0 0 16px rgba(56,217,212,.15);transition:all .25s ease}
-.srv-mini-tile:hover{background:rgba(56,217,212,.22);transform:scale(1.05)}
-.srv-core-title{font:800 13px Manrope;letter-spacing:.16em;color:#ffffff}
-.srv-core-sub{font-size:8px;letter-spacing:.22em;color:#8cb8cc}
-.srv-core-bars{display:flex;gap:4px;margin-top:4px}
-.srv-core-bars span{width:14px;height:3px;border-radius:1px;background:#38d9d4;box-shadow:0 0 5px #38d9d4}
-.srv-3d-node{position:absolute;z-index:4;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;background:rgba(11,28,44,.88);border:1px solid rgba(83,214,217,.35);backdrop-filter:blur(12px);box-shadow:0 12px 30px rgba(3,13,23,.5);color:#fff;transition:transform .3s ease,border-color .3s ease}
+.srv-core-tower{width:180px;height:220px;border-radius:24px;background:linear-gradient(150deg,#183e5c 0%,#0c2032 100%);border:1px solid rgba(83,214,217,.45);box-shadow:0 28px 65px rgba(4,15,26,.75),inset 0 1px 0 rgba(255,255,255,.2);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px 16px;gap:8px;position:relative;overflow:hidden}
+.srv-core-tower::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.12) 0%,transparent 60%);pointer-events:none}
+.srv-tower-head{display:flex;align-items:center;gap:6px}
+.srv-head-led{width:6px;height:6px;border-radius:50%;background:#39dfbe;box-shadow:0 0 8px #39dfbe}
+.srv-head-label{font:800 8px Manrope;letter-spacing:.18em;color:#72a8ba}
+.srv-tower-icon-box{width:60px;height:60px;border-radius:16px;background:rgba(56,217,212,.12);border:1px solid rgba(56,217,212,.35);display:grid;place-items:center;color:#41deda;box-shadow:0 0 20px rgba(56,217,212,.2);margin:6px 0}
+.srv-tower-name{font:800 14px Manrope;letter-spacing:.16em;color:#ffffff}
+.srv-tower-sub{font-size:8px;letter-spacing:.22em;color:#8cb8cc}
+.srv-tower-matrix{display:flex;gap:4px;margin-top:6px}
+.srv-tower-matrix span{width:14px;height:3px;border-radius:1px;background:rgba(255,255,255,.12)}
+.srv-tower-matrix span.active{background:#38d9d4;box-shadow:0 0 5px #38d9d4}
+.srv-3d-node{position:absolute;z-index:5;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;background:rgba(11,28,44,.92);border:1px solid rgba(83,214,217,.38);backdrop-filter:blur(12px);box-shadow:0 12px 30px rgba(3,13,23,.55);color:#fff;transition:transform .3s ease,border-color .3s ease;white-space:nowrap}
 .srv-3d-node svg{color:#42dec8;flex-shrink:0}
 .srv-3d-node b{display:block;font:750 11px Manrope;color:#f0f8fa;letter-spacing:.05em}
 .srv-3d-node small{display:block;font-size:9px;color:#89adbf;letter-spacing:.05em}
-.srv-3d-node.node-endpoints{left:0%;top:15%;animation:dcNodeHover 6s ease-in-out infinite}
-.srv-3d-node.node-network{left:4%;bottom:14%;animation:dcNodeHover 7s ease-in-out infinite reverse}
-.srv-3d-node.node-data{right:0%;top:35%;animation:dcNodeHover 5.5s ease-in-out infinite}
-.srv-status-badge{position:absolute;bottom:0px;display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;background:rgba(10,26,40,.9);border:1px solid rgba(56,217,212,.35);color:#45ded6;font:800 9.5px Manrope;letter-spacing:.15em;z-index:4}
+.srv-3d-node.node-endpoints{left:-12px;top:12%;animation:dcNodeHover 6s ease-in-out infinite}
+.srv-3d-node.node-network{right:-12px;top:16%;animation:dcNodeHover 6.5s ease-in-out infinite 1s}
+.srv-3d-node.node-data{left:-8px;bottom:14%;animation:dcNodeHover 7s ease-in-out infinite 2s}
+.srv-3d-node.node-ops{right:-8px;bottom:18%;animation:dcNodeHover 6.2s ease-in-out infinite 1.5s}
+.srv-status-badge{position:absolute;bottom:0px;display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;background:rgba(10,26,40,.92);border:1px solid rgba(56,217,212,.38);color:#45ded6;font:800 9.5px Manrope;letter-spacing:.15em;z-index:5;left:50%;transform:translateX(-50%);white-space:nowrap}
 .service-explorer{padding:105px clamp(22px,8vw,125px) 120px;background:#fff}
 .service-explorer-heading{max-width:660px;margin-bottom:40px}
 .service-explorer-heading h2{font:700 clamp(32px,3.6vw,46px)/1.13 Manrope;letter-spacing:-.06em;color:#13283d;margin:17px 0 12px}

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowUpRight, ArrowDownRight, Check, ChevronDown, Database, Monitor, Network, Server, ShieldCheck, Wifi, Wrench, Cloud, Activity, Cpu } from "lucide-react";
+import { ArrowUpRight, ArrowDownRight, Check, ChevronDown, Database, Monitor, Network, Server, ShieldCheck, Wifi, Wrench, Cloud, Activity, Cpu, Layers3 } from "lucide-react";
 import { Link } from "react-router-dom";
 import SectionHeading from "../components/SectionHeading";
 
@@ -11,28 +11,25 @@ function ServicesEcosystemScene({ lang }) {
       <div className="srv-orbit-ring ring-outer" />
       <div className="srv-orbit-ring ring-inner" />
 
-      {/* 3D Isometric Central Matrix Core */}
+      {/* 3D Isometric Central Capability Hub */}
       <div className="srv-isometric-core">
-        <div className="srv-core-cube">
-          <div className="srv-cube-top">
-            <span className="srv-top-led" />
-            <span className="srv-top-tag">SERVICE MATRIX // 04</span>
+        <div className="srv-core-tower">
+          <div className="srv-tower-head">
+            <span className="srv-head-led" />
+            <span className="srv-head-label">BIZWORK-IT // CAPABILITIES</span>
           </div>
-          <div className="srv-cube-icon-grid">
-            <div className="srv-mini-tile tile-os"><Monitor size={20} /></div>
-            <div className="srv-mini-tile tile-net"><Network size={20} /></div>
-            <div className="srv-mini-tile tile-data"><Database size={20} /></div>
-            <div className="srv-mini-tile tile-ops"><Wrench size={20} /></div>
+          <div className="srv-tower-icon-box">
+            <Layers3 size={38} />
           </div>
-          <b className="srv-core-title">BIZWORK-IT</b>
-          <small className="srv-core-sub">CAPABILITY SUITE</small>
-          <div className="srv-core-bars">
+          <b className="srv-tower-name">BIZWORK</b>
+          <small className="srv-tower-sub">CAPABILITY ECOSYSTEM</small>
+          <div className="srv-tower-matrix">
             <span className="active" /><span className="active" /><span className="active" /><span className="active" />
           </div>
         </div>
       </div>
 
-      {/* Floating 3D Service Domain Nodes */}
+      {/* 4 Surrounding Floating 3D Domain Satellites */}
       <div className="srv-3d-node node-endpoints">
         <Monitor size={16} />
         <div>
@@ -54,6 +51,14 @@ function ServicesEcosystemScene({ lang }) {
         <div>
           <b>DATA SYSTEMS</b>
           <small>Backup · Recovery</small>
+        </div>
+      </div>
+
+      <div className="srv-3d-node node-ops">
+        <Wrench size={16} />
+        <div>
+          <b>MANAGED IT</b>
+          <small>{lang === "vi" ? "Vận hành 24/7" : "24/7 Operations"}</small>
         </div>
       </div>
 
