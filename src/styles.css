@@ -281,29 +281,9 @@ button{cursor:pointer}
 .chat-panel-head{background:var(--navy);color:white;padding:17px 19px;display:flex;justify-content:space-between;align-items:center}
 .chat-panel-head div{display:flex;flex-direction:column;gap:5px}.chat-panel-head small{color:#c5d0d5;font-size:10px}.chat-panel-head button{border:0;color:white;background:none}
 .chat-panel-body{padding:19px}.chat-bubble{background:#eff6f6;padding:13px;border-radius:10px;color:#374149;font-size:12px;line-height:1.7}.chat-config-note{color:#69747b;font-size:11px;line-height:1.7}.provider-link{display:inline-flex;align-items:center;gap:6px;color:var(--teal);font-size:11px;text-decoration:none;margin-top:7px}
-.route-stage{position:relative;transform-origin:center;will-change:transform,opacity}
-.route-enter{animation:pageEnter .58s cubic-bezier(.2,.75,.25,1) both}
-.route-leave{animation:pageLeave .36s cubic-bezier(.6,0,.8,.3) both}
-@keyframes pageEnter{from{opacity:0;transform:translateY(24px) scale(.985);filter:blur(5px)}to{opacity:1;transform:none;filter:blur(0)}}
-@keyframes pageLeave{to{opacity:0;transform:translateY(-12px) scale(.99);filter:blur(4px)}}
-.route-robot{position:fixed;z-index:80;left:50%;top:48%;width:90px;height:100px;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.2) rotateY(0)}
-.route-leave .route-robot{animation:robotPortal .36s ease-in both}
-.route-enter .route-robot{animation:robotArrive .58s ease-out both}
-.route-robot-aura{position:absolute;inset:-30px;border-radius:50%;background:#1c9bff66;filter:blur(24px)}
-.route-robot-head{position:absolute;top:10px;left:22px;width:48px;height:38px;border:3px solid #c8f8ff;border-radius:14px;background:linear-gradient(145deg,#38d3d7,#1260be);box-shadow:inset 0 0 12px #fff8,0 7px 15px #071b4388;transform:rotateY(15deg)}
-.route-robot-head>i{position:absolute;top:13px;left:10px;width:6px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 9px #fff}
-.route-robot-head>i:nth-child(2){left:28px}
-.route-robot-head>b{position:absolute;left:17px;bottom:6px;width:10px;height:2px;background:#fff;border-radius:3px}
-.route-robot-antenna{position:absolute;top:0;left:45px;width:3px;height:13px;background:#c8f8ff}
-.route-robot-antenna i{position:absolute;top:-4px;left:-3px;width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 12px #50f5ff}
-.route-robot-body{position:absolute;top:53px;left:29px;width:35px;height:36px;border:3px solid #baf8ff;border-radius:11px 11px 8px 8px;background:linear-gradient(140deg,#26bfc9,#104d9d);box-shadow:0 7px 14px #071b4388}
-.route-robot-body i{position:absolute;top:9px;left:11px;width:8px;height:8px;border-radius:50%;background:#cfffff;box-shadow:0 0 12px #fff}
-.route-robot-arm{position:absolute;top:58px;width:9px;height:28px;border-radius:9px;background:#b7f3ff}
-.route-robot-arm.left{left:19px;transform:rotate(25deg)}.route-robot-arm.right{right:16px;transform:rotate(-25deg)}
-.route-robot-leg{position:absolute;top:85px;width:9px;height:17px;border-radius:8px;background:#9fe7f4}
-.route-robot-leg.left{left:35px}.route-robot-leg.right{left:52px}
-@keyframes robotPortal{0%{opacity:1;transform:translate(-50%,-50%) scale(.4) rotateY(0)}45%{opacity:1;transform:translate(-50%,-50%) scale(1.6) rotateY(180deg)}100%{opacity:0;transform:translate(-50%,-50%) scale(2.7) rotateY(360deg)}}
-@keyframes robotArrive{0%{opacity:0;transform:translate(-50%,-50%) scale(2.5) rotateY(-360deg)}45%{opacity:1;transform:translate(-50%,-50%) scale(1.1) rotateY(-160deg)}100%{opacity:0;transform:translate(-50%,-50%) scale(.35) rotateY(0)}}
+.route-stage{position:relative}
+.route-enter,.route-leave{animation:none!important}
+.route-robot{display:none!important}
 @media(max-width:1050px){.hero-inner{grid-template-columns:1fr .9fr;gap:15px}.hero-visual{transform:scale(.9)}.footer-grid{grid-template-columns:1fr 1fr}.roi-layout{gap:35px}.values-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:760px){
 .site-header{height:70px;padding:0 18px}.brand-name{font-size:15px}.mobile-menu{display:block}.main-nav{display:none;position:absolute;top:70px;left:0;right:0;padding:20px;background:#fff;box-shadow:0 15px 25px #0e283018;flex-direction:column;align-items:stretch;gap:0}.main-nav.is-open{display:flex}.nav-link{padding:14px 4px}.nav-link::after{bottom:6px;width:45px}.language-switch{align-self:flex-start;margin:13px 0}.nav-contact{justify-content:center;margin-top:8px}
@@ -683,17 +663,9 @@ body{background:#fff;color:var(--ink)}
 .field input,.field select,.field textarea{border-radius:4px;background:#f7f9fa}
 .form-actions .button{border-radius:4px}
 
-/* Route transitions and assistant */
-.route-enter{animation:pageEnter .72s cubic-bezier(.16,1,.3,1) both}
-.route-leave{animation:pageLeave .38s cubic-bezier(.7,0,.84,0) both}
-@keyframes pageEnter{from{opacity:0;transform:translateY(32px) scale(.985);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
-@keyframes pageLeave{to{opacity:0;transform:translateY(-18px) scale(.975);filter:blur(7px)}}
-.route-robot{width:100px;height:112px;filter:drop-shadow(0 0 22px #2bd9e8)}
-.route-robot-aura{background:radial-gradient(circle,#37d9e8a8,#1764ff20 60%,transparent 72%);inset:-55px;filter:blur(18px)}
-.route-leave .route-robot{animation:robotPortal .38s cubic-bezier(.3,.8,.2,1) both}
-.route-enter .route-robot{animation:robotArrive .72s cubic-bezier(.15,.8,.2,1) both}
-@keyframes robotPortal{0%{opacity:0;transform:translate(-50%,-50%) scale(.2) rotateY(0)}35%{opacity:1;transform:translate(-50%,-50%) scale(1.15) rotateY(160deg)}100%{opacity:0;transform:translate(-50%,-50%) scale(2.8) rotateY(420deg)}}
-@keyframes robotArrive{0%{opacity:0;transform:translate(-50%,-50%) scale(.18) rotateY(-300deg)}45%{opacity:1;transform:translate(-50%,-50%) scale(1.1) rotateY(-90deg)}75%{opacity:1;transform:translate(-50%,-50%) scale(.95) rotateY(15deg)}100%{opacity:0;transform:translate(-50%,-50%) scale(.35) rotateY(90deg)}}
+/* Route transitions: instant and smooth navigation without flickering */
+.route-enter,.route-leave{animation:none!important}
+.route-robot{display:none!important}
 .robot-guide-button{background:linear-gradient(145deg,#1a7c91,#102d45);border-radius:50% 50% 12px 50%;box-shadow:0 12px 30px #0b536355}
 .robot-guide-button:hover{transform:translateY(-5px) rotate(5deg)}
 .robot-guide-card{border-radius:5px;border-top:3px solid #16a9b7}
