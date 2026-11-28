@@ -1,70 +1,133 @@
-import { Building2, Globe2, MessageCircle, ShieldCheck, ArrowDownRight, MapPin } from "lucide-react";
+import { Building2, Globe2, MessageCircle, ShieldCheck, ArrowDownRight, MapPin, Clock, Send } from "lucide-react";
 import ContactForm from "../components/ContactForm";
+
+function CommunicationGatewayScene({ lang }) {
+  return (
+    <div className="gw-stage" aria-label="3D Communications & Consultation Gateway">
+      <div className="gw-floor-radar" />
+      <div className="gw-ambient-pulse" />
+      <div className="gw-wave wave-1" />
+      <div className="gw-wave wave-2" />
+
+      {/* 3D Interactive Console Core */}
+      <div className="gw-console-core">
+        <div className="gw-console-top">
+          <span className="gw-indicator"><i className="pulse-green" /> ONLINE</span>
+          <span className="gw-desk-tag">DESK // 04</span>
+        </div>
+        <div className="gw-console-screen">
+          <div className="gw-screen-icon-ring">
+            <MessageCircle size={32} />
+          </div>
+          <b>LET'S CONNECT</b>
+          <p>{lang === "vi" ? "Kênh Tiếp Nhận Nhu Cầu IT" : "Direct IT Consultation Desk"}</p>
+        </div>
+        <div className="gw-console-stats">
+          <div><small>SLA</small><strong>&lt; 24H</strong></div>
+          <div><small>ADVICE</small><strong>1-ON-1</strong></div>
+          <div><small>SECURITY</small><strong>100%</strong></div>
+        </div>
+      </div>
+
+      {/* Floating 3D Channel Nodes */}
+      <div className="gw-channel-node node-chat">
+        <MessageCircle size={16} />
+        <div>
+          <b>LIVE CHAT 24/7</b>
+          <small>{lang === "vi" ? "Trợ lý góc màn hình" : "Corner assistant"}</small>
+        </div>
+      </div>
+
+      <div className="gw-channel-node node-form">
+        <Send size={16} />
+        <div>
+          <b>ONLINE ENQUIRY</b>
+          <small>{lang === "vi" ? "Tiếp nhận 24/7" : "24/7 Intake"}</small>
+        </div>
+      </div>
+
+      <div className="gw-channel-node node-hq">
+        <MapPin size={16} />
+        <div>
+          <b>SINGAPORE DESK</b>
+          <small>{lang === "vi" ? "Tư vấn thực tế" : "Practical advice"}</small>
+        </div>
+      </div>
+
+      {/* Status pill */}
+      <div className="gw-status-pill">
+        <i className="pulse-cyan" />
+        <span>{lang === "vi" ? "SẴN SÀNG TIẾP NHẬN YÊU CẦU TƯ VẤN" : "READY FOR CLIENT CONSULTATION"}</span>
+      </div>
+    </div>
+  );
+}
 
 export default function ContactPage({ t, lang }) {
   return (
     <main className="inner-page contact-redesign">
-      <section className="contact-masthead">
-        <div className="contact-masthead-watermark" aria-hidden="true">04</div>
-        <div className="contact-masthead-copy">
-          <div className="contact-chapter-meta">
-            <span className="section-index">04 / GET IN TOUCH</span>
-            <span className="chapter-divider" />
-            <span className="chapter-region">SINGAPORE</span>
+      <section className="contact-hero-3d">
+        <div className="contact-hero-grid-bg" />
+        <div className="contact-hero-inner">
+          <div className="contact-hero-copy">
+            <div className="contact-hero-meta">
+              <span className="section-index">04 / GET IN TOUCH</span>
+              <span className="chapter-divider" />
+              <span className="chapter-region">SINGAPORE</span>
+            </div>
+            <span className="hero-eyebrow">
+              <i className="pulse-dot" /> {t.contact.eyebrow}
+            </span>
+            <h1 className="contact-hero-title">{t.contact.title}</h1>
+            <p className="contact-hero-lead">{t.contact.lead}</p>
+
+            {/* 3D Trust / Channel Badges */}
+            <div className="contact-hero-badges">
+              <div className="contact-hero-badge-pill">
+                <ShieldCheck size={16} />
+                <span>{lang === "vi" ? "Trao đổi theo nhu cầu thực tế" : "Needs-led consultation"}</span>
+              </div>
+              <div className="contact-hero-badge-pill">
+                <Globe2 size={16} />
+                <span>Singapore HQ</span>
+              </div>
+              <div className="contact-hero-badge-pill">
+                <Clock size={16} />
+                <span>{lang === "vi" ? "Phản hồi trong 24 giờ" : "Response within 24h"}</span>
+              </div>
+            </div>
+
+            <div className="contact-hero-actions">
+              <a href="#contact-workspace" className="button button-primary">
+                {lang === "vi" ? "Điền biểu mẫu tư vấn ngay" : "Complete enquiry form"}
+                <ArrowDownRight size={16} />
+              </a>
+            </div>
           </div>
-          <span className="eyebrow-pill">{t.contact.eyebrow}</span>
-          <h1>{t.contact.title}</h1>
-          <p className="page-lead">{t.contact.lead}</p>
-          <div className="contact-trust">
-            <span><ShieldCheck size={16}/> {lang === "vi" ? "Trao đổi theo nhu cầu thực tế" : "Needs-led consultation"}</span>
-            <span><Globe2 size={16}/> Singapore</span>
-            <span><MessageCircle size={16}/> {lang === "vi" ? "Phản hồi trong 24h" : "Response within 24h"}</span>
+
+          <div className="contact-hero-visual">
+            <CommunicationGatewayScene lang={lang} />
           </div>
         </div>
 
-        <div className="contact-masthead-hub">
-          <div className="contact-hub-card">
-            <div className="hub-card-top">
-              <span className="hub-card-tag">01 / SEND ENQUIRY</span>
-              <span className="hub-status"><i className="status-dot"/> {lang === "vi" ? "SẴN SÀNG HỖ TRỢ" : "READY TO CONNECT"}</span>
-            </div>
-            <div className="hub-card-body">
-              <div className="hub-title-row">
-                <div className="hub-title-text">
-                  <span>LET'S</span>
-                  <b>CONNECT</b>
-                </div>
-                <ArrowDownRight className="hub-arrow" size={38}/>
-              </div>
-              <p className="hub-desc">
-                {lang === "vi"
-                  ? "Đội ngũ BIZWORK-IT luôn sẵn sàng lắng nghe và tư vấn giải pháp phù hợp nhất cho doanh nghiệp."
-                  : "Our team is ready to understand your challenges and recommend practical IT solutions."}
-              </p>
-            </div>
-            <div className="hub-card-perks">
-              <div><small>{lang === "vi" ? "Thời gian phản hồi" : "Response time"}</small><strong>&lt; 24 giờ</strong></div>
-              <div><small>{lang === "vi" ? "Hình thức trao đổi" : "Format"}</small><strong>Online / Trực tiếp</strong></div>
-            </div>
-            <a href="#contact-form-section" className="hub-action-btn">
-              {lang === "vi" ? "Gửi yêu cầu tư vấn ngay" : "Start consultation enquiry"} <ArrowDownRight size={15}/>
-            </a>
-          </div>
+        <div className="contact-hero-bottom">
+          <span>CONTACT & CONSULTATION HUB</span>
+          <span>SCROLL TO SEND ENQUIRY ↓</span>
         </div>
       </section>
 
-      <section className="contact-main section-block">
+      <section className="contact-main section-block" id="contact-workspace">
         <aside className="contact-sidebar">
           <div className="contact-info-card">
-            <span className="icon-tile"><Building2/></span>
+            <span className="icon-tile"><Building2 /></span>
             <span className="contact-card-index">BIZWORK-IT / COMPANY</span>
             <h3>{t.contact.companyTitle}</h3>
             <div><small>{t.contact.legalName}</small><strong>{t.contact.legalValue}</strong></div>
-            <div><small>{t.contact.location}</small><strong><MapPin size={14}/>{t.contact.locationValue}</strong></div>
+            <div><small>{t.contact.location}</small><strong><MapPin size={14} />{t.contact.locationValue}</strong></div>
             <div><small>{t.contact.channels}</small><p>{t.contact.channelsValue}</p></div>
           </div>
           <div className="contact-chat-card">
-            <span className="icon-tile"><MessageCircle/></span>
+            <span className="icon-tile"><MessageCircle /></span>
             <span className="contact-card-index">DIRECT CONVERSATION</span>
             <h3>{t.contact.chatTitle}</h3>
             <p>{t.contact.chatBody}</p>
@@ -78,7 +141,7 @@ export default function ContactPage({ t, lang }) {
             <h2>{lang === "vi" ? "Bắt đầu cuộc trao đổi" : "Start a conversation"}</h2>
             <p>{lang === "vi" ? "Điền thông tin bên dưới. Các trường có dấu * là bắt buộc." : "Complete the form below. Fields marked * are required."}</p>
           </div>
-          <ContactForm t={t}/>
+          <ContactForm t={t} />
         </div>
       </section>
     </main>

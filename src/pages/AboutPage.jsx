@@ -1,57 +1,128 @@
-import { ArrowUpRight, Building2, CheckCircle2, Globe2, ShieldCheck, Compass, Layers3 } from "lucide-react";
+import { ArrowUpRight, Building2, CheckCircle2, Globe2, ShieldCheck, Compass, Layers3, Cpu, Server, Activity } from "lucide-react";
 import { Link } from "react-router-dom";
 import SectionHeading from "../components/SectionHeading";
+
+function SingaporeEnterpriseScene({ lang }) {
+  return (
+    <div className="sg-stage" aria-label="3D Singapore Enterprise IT Architecture Scene">
+      <div className="sg-floor-grid" />
+      <div className="sg-glow-aura" />
+      <div className="sg-orbit-ring ring-outer" />
+      <div className="sg-orbit-ring ring-inner" />
+
+      {/* 3D Isometric Headquarters Hub */}
+      <div className="sg-isometric-hub">
+        <div className="sg-core-tower">
+          <div className="sg-tower-head">
+            <span className="sg-head-led" />
+            <span className="sg-head-label">BIZWORK-IT // CORE</span>
+          </div>
+          <div className="sg-tower-icon-box">
+            <Building2 size={38} />
+          </div>
+          <b className="sg-tower-name">BIZWORK</b>
+          <small className="sg-tower-sub">SINGAPORE PTE LTD</small>
+          <div className="sg-tower-matrix">
+            <span className="active" /><span className="active" /><span className="active" /><span />
+          </div>
+        </div>
+      </div>
+
+      {/* Floating 3D Holographic Nodes */}
+      <div className="sg-3d-node node-sg">
+        <Globe2 size={16} />
+        <div>
+          <b>SINGAPORE HQ</b>
+          <small>1°17' N / 103°50' E</small>
+        </div>
+      </div>
+
+      <div className="sg-3d-node node-smb">
+        <ShieldCheck size={16} />
+        <div>
+          <b>100% SMB TAILORED</b>
+          <small>{lang === "vi" ? "Độc lập công nghệ" : "Vendor Independent"}</small>
+        </div>
+      </div>
+
+      <div className="sg-3d-node node-cloud">
+        <Layers3 size={16} />
+        <div>
+          <b>HYBRID & INFRA</b>
+          <small>{lang === "vi" ? "Hạ tầng ổn định" : "Stable Infrastructure"}</small>
+        </div>
+      </div>
+
+      {/* Live Operational Status */}
+      <div className="sg-status-badge">
+        <i className="status-pulse-dot" />
+        <span>{lang === "vi" ? "ĐANG VẬN HÀNH TẠI SINGAPORE" : "ACTIVE OPERATING IN SINGAPORE"}</span>
+      </div>
+    </div>
+  );
+}
 
 export default function AboutPage({ t, lang }) {
   return (
     <main className="inner-page about-redesign">
-      <section className="about-masthead">
-        <div className="about-masthead-watermark" aria-hidden="true">02</div>
-        <div className="about-masthead-copy">
-          <div className="about-chapter-meta">
-            <span className="section-index">02 / ABOUT US</span>
-            <span className="chapter-divider" />
-            <span className="chapter-region">SINGAPORE</span>
-          </div>
-          <span className="eyebrow-pill">{t.about.eyebrow}</span>
-          <h1>{t.about.title}</h1>
-          <p className="page-lead">{t.about.lead}</p>
-          <div className="about-trust-row">
-            <span><ShieldCheck size={16}/> {lang === "vi" ? "Độc lập công nghệ" : "Technology Independent"}</span>
-            <span><Globe2 size={16}/> {lang === "vi" ? "Trụ sở Singapore" : "Singapore Operations"}</span>
-            <span><Building2 size={16}/> {lang === "vi" ? "May đo cho SMBs" : "Tailored for SMBs"}</span>
-          </div>
-        </div>
+      <section className="about-hero-3d">
+        <div className="about-hero-grid-bg" />
+        <div className="about-hero-inner">
+          <div className="about-hero-copy">
+            <div className="about-hero-meta">
+              <span className="section-index">02 / ABOUT US</span>
+              <span className="chapter-divider" />
+              <span className="chapter-region">SINGAPORE</span>
+            </div>
+            <span className="hero-eyebrow">
+              <i className="pulse-dot" /> {t.about.eyebrow}
+            </span>
+            <h1 className="about-hero-title">{t.about.title}</h1>
+            <p className="about-hero-lead">{t.about.lead}</p>
 
-        <div className="about-masthead-showcase">
-          <div className="about-showcase-header">
-            <span className="showcase-status"><i className="status-dot"/> {lang === "vi" ? "HOẠT ĐỘNG TẠI SINGAPORE" : "OPERATING IN SINGAPORE"}</span>
-            <span className="about-coordinate">1°17' N / 103°50' E</span>
-          </div>
-          <div className="about-masthead-mark">
-            <div className="about-mark-orbit"/>
-            <div className="about-mark-core">
-              <Building2 size={42}/>
-              <b>BIZWORK</b>
-              <small>SINGAPORE</small>
+            {/* 3D Value / Metric Chips */}
+            <div className="about-hero-metrics">
+              <div className="hero-metric-chip">
+                <strong>100%</strong>
+                <span>{lang === "vi" ? "May đo theo nhu cầu SMB" : "Tailored for SMB needs"}</span>
+              </div>
+              <div className="hero-metric-chip">
+                <strong>24/7</strong>
+                <span>{lang === "vi" ? "Sẵn sàng hỗ trợ & tư vấn" : "Ready support & intake"}</span>
+              </div>
+              <div className="hero-metric-chip">
+                <strong>Zero</strong>
+                <span>{lang === "vi" ? "Không ràng buộc nền tảng" : "Zero vendor lock-in"}</span>
+              </div>
+            </div>
+
+            <div className="about-hero-actions">
+              <a href="#about-story-section" className="button button-primary">
+                {lang === "vi" ? "Tìm hiểu câu chuyện của chúng tôi" : "Explore our story"}
+                <ArrowUpRight size={16} />
+              </a>
+              <Link to={`/${lang}/contact`} className="button button-secondary">
+                {t.nav.cta}
+                <ArrowUpRight size={16} />
+              </Link>
             </div>
           </div>
-          <div className="about-showcase-footer">
-            <span>100% SMB FOCUSED</span>
-            <span>HYBRID & CLOUD</span>
+
+          <div className="about-hero-visual">
+            <SingaporeEnterpriseScene lang={lang} />
           </div>
         </div>
 
-        <div className="about-masthead-bottom">
+        <div className="about-hero-bottom">
           <span>OUR COMPANY / OUR APPROACH</span>
           <span>SCROLL TO DISCOVER ↓</span>
         </div>
       </section>
 
-      <section className="about-story section-block">
+      <section className="about-story section-block" id="about-story-section">
         <div className="story-aside">
           <span className="section-index">A PRACTICAL APPROACH</span>
-          <div className="story-aside-line"/>
+          <div className="story-aside-line" />
           <p>{lang === "vi" ? "Công nghệ có giá trị khi giải quyết đúng vấn đề và phù hợp với cách doanh nghiệp vận hành." : "Technology matters when it solves real problems and fits the way a business operates."}</p>
         </div>
         <div className="story-copy">
@@ -61,8 +132,8 @@ export default function AboutPage({ t, lang }) {
         </div>
         <aside className="entity-card">
           <div className="entity-card-head">
-            <span><Building2/><b>{t.about.entityTitle}</b></span>
-            <small><i/>{lang === "vi" ? "Thông tin tham khảo" : "Reference details"}</small>
+            <span><Building2 /><b>{t.about.entityTitle}</b></span>
+            <small><i />{lang === "vi" ? "Thông tin tham khảo" : "Reference details"}</small>
           </div>
           {t.about.entityFields.map(([k, v]) => (
             <div className="entity-row" key={k}>
@@ -70,7 +141,7 @@ export default function AboutPage({ t, lang }) {
               <strong>{v}</strong>
             </div>
           ))}
-          <Link to={`/${lang}/contact`} className="entity-link">{t.common.contact}<ArrowUpRight size={15}/></Link>
+          <Link to={`/${lang}/contact`} className="entity-link">{t.common.contact}<ArrowUpRight size={15} /></Link>
         </aside>
       </section>
 
@@ -86,12 +157,12 @@ export default function AboutPage({ t, lang }) {
             return (
               <article className="principle-row" key={title}>
                 <span className="principle-number">0{i + 1}</span>
-                <Icon/>
+                <Icon />
                 <div>
                   <h3>{title}</h3>
                   <p>{body}</p>
                 </div>
-                <ArrowUpRight className="principle-arrow"/>
+                <ArrowUpRight className="principle-arrow" />
               </article>
             );
           })}
@@ -99,9 +170,9 @@ export default function AboutPage({ t, lang }) {
       </section>
 
       <section className="promise-section">
-        <SectionHeading eyebrow={lang === "vi" ? "CAM KẾT KHÁCH HÀNG" : "CUSTOMER COMMITMENT"} title={t.about.promiseTitle} body={t.about.promiseLead} align="center"/>
+        <SectionHeading eyebrow={lang === "vi" ? "CAM KẾT KHÁCH HÀNG" : "CUSTOMER COMMITMENT"} title={t.about.promiseTitle} body={t.about.promiseLead} align="center" />
         <div className="promise-panel">
-          <div className="promise-shield"><ShieldCheck size={76}/></div>
+          <div className="promise-shield"><ShieldCheck size={76} /></div>
           <div>
             <span className="eyebrow-pill">{lang === "vi" ? "LỜI HỨA & CAM KẾT DỊCH VỤ" : "SERVICE COMMITMENT"}</span>
             <blockquote>“{t.about.promiseQuote}”</blockquote>
@@ -115,7 +186,7 @@ export default function AboutPage({ t, lang }) {
 
       <section className="closing-cta compact-cta">
         <h2>{lang === "vi" ? "Cùng trao đổi về nhu cầu công nghệ của doanh nghiệp bạn." : "Let's discuss your business technology needs."}</h2>
-        <Link className="button button-primary" to={`/${lang}/contact`}>{t.nav.cta}<ArrowUpRight size={16}/></Link>
+        <Link className="button button-primary" to={`/${lang}/contact`}>{t.nav.cta}<ArrowUpRight size={16} /></Link>
       </section>
     </main>
   );
